@@ -1,0 +1,18 @@
+rvfCubaseLayout for macOS (experimental)
+
+Requirements: macOS 11 or later (Apple Silicon or Intel), REAPER 7.
+
+1. Quit REAPER.
+2. In the Finder, choose Go > Go to Folder, and paste:
+     ~/Library/Application Support/REAPER/UserPlugins
+   Create the UserPlugins folder if it does not exist.
+   (Portable install: use the UserPlugins folder next to REAPER.)
+3. Copy reaper_rvfCubaseLayout.dylib into that folder.
+4. This build is not notarized by Apple, so macOS blocks it after a download.
+   If you trust it, open Terminal and run:
+     xattr -d com.apple.quarantine ~/Library/Application\ Support/REAPER/UserPlugins/reaper_rvfCubaseLayout.dylib
+   "No such xattr" means there was nothing to remove.
+   You can also build it from source instead (see the README).
+5. Start REAPER. In the Action List, type rvfCubaseLayout.
+
+To uninstall: quit REAPER and delete reaper_rvfCubaseLayout.dylib from that folder.

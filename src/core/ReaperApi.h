@@ -1,0 +1,326 @@
+#pragma once
+// Point d'entrée unique vers l'API REAPER.
+// On charge uniquement les fonctions listées ici (REAPERAPI_MINIMAL) : une fonction
+// absente d'une vieille version de REAPER ne bloque donc pas tout le plugin, et
+// oublier un WANT provoque une erreur de compilation plutôt qu'un crash.
+
+#include <windows.h>
+
+#define REAPERAPI_MINIMAL
+#define REAPERAPI_NO_LICE
+
+// Fenêtres / docker
+#define REAPERAPI_WANT_GetMainHwnd
+#define REAPERAPI_WANT_DockWindowAddEx
+#define REAPERAPI_WANT_DockWindowActivate
+#define REAPERAPI_WANT_DockWindowRemove
+#define REAPERAPI_WANT_DockIsChildOfDock
+#define REAPERAPI_WANT_DockGetPosition
+#define REAPERAPI_WANT_Dock_UpdateDockID
+// État persistant
+#define REAPERAPI_WANT_GetExtState
+#define REAPERAPI_WANT_SetExtState
+#define REAPERAPI_WANT_DeleteExtState
+// Pistes
+#define REAPERAPI_WANT_GetSelectedTrack
+#define REAPERAPI_WANT_GetLastTouchedTrack
+#define REAPERAPI_WANT_GetMasterTrack
+#define REAPERAPI_WANT_GetParentTrack
+#define REAPERAPI_WANT_ValidatePtr2
+#define REAPERAPI_WANT_GetTrackName
+#define REAPERAPI_WANT_GetTrackMIDINoteNameEx   // noms des notes (éditeur Drum)
+#define REAPERAPI_WANT_SetTrackMIDINoteNameEx
+#define REAPERAPI_WANT_GetTrackColor
+#define REAPERAPI_WANT_ColorFromNative
+#define REAPERAPI_WANT_CSurf_TrackToID
+#define REAPERAPI_WANT_GetMediaTrackInfo_Value
+#define REAPERAPI_WANT_SetMediaTrackInfo_Value
+#define REAPERAPI_WANT_GetSetMediaTrackInfo_String
+#define REAPERAPI_WANT_GetSetMediaTrackInfo
+#define REAPERAPI_WANT_Track_GetPeakInfo
+// FX
+#define REAPERAPI_WANT_TrackFX_GetCount
+#define REAPERAPI_WANT_TrackFX_GetFXName
+#define REAPERAPI_WANT_TrackFX_GetEnabled
+#define REAPERAPI_WANT_TrackFX_GetOffline
+#define REAPERAPI_WANT_TrackFX_SetOffline
+#define REAPERAPI_WANT_TrackFX_SetEnabled
+#define REAPERAPI_WANT_TrackFX_Show
+#define REAPERAPI_WANT_TrackFX_GetFloatingWindow
+#define REAPERAPI_WANT_TrackFX_GetFXGUID
+#define REAPERAPI_WANT_guidToString
+#define REAPERAPI_WANT_genGuid                     // presets d'inserts : nouveaux FXID
+#define REAPERAPI_WANT_TrackFX_AddByName
+#define REAPERAPI_WANT_TrackFX_CopyToTrack
+#define REAPERAPI_WANT_TrackFX_Delete
+#define REAPERAPI_WANT_EnumInstalledFX
+// Sends
+#define REAPERAPI_WANT_GetTrackNumSends
+#define REAPERAPI_WANT_GetTrackSendName
+#define REAPERAPI_WANT_GetTrackSendInfo_Value
+#define REAPERAPI_WANT_SetTrackSendInfo_Value
+#define REAPERAPI_WANT_CreateTrackSend
+#define REAPERAPI_WANT_GetTrackGUID
+#define REAPERAPI_WANT_RemoveTrackSend
+#define REAPERAPI_WANT_CountTracks
+#define REAPERAPI_WANT_GetTrack
+// Liste de pistes
+#define REAPERAPI_WANT_GetMasterTrackVisibility
+#define REAPERAPI_WANT_IsTrackSelected
+#define REAPERAPI_WANT_SetTrackSelected
+#define REAPERAPI_WANT_SetOnlyTrackSelected
+#define REAPERAPI_WANT_TrackList_AdjustWindows
+#define REAPERAPI_WANT_InsertTrackAtIndex
+#define REAPERAPI_WANT_ReorderSelectedTracks
+#define REAPERAPI_WANT_TrackFX_GetInstrument
+#define REAPERAPI_WANT_CSurf_OnScroll
+// Enveloppes / transport
+#define REAPERAPI_WANT_CountTrackEnvelopes
+#define REAPERAPI_WANT_GetTrackEnvelope
+#define REAPERAPI_WANT_GetEnvelopeInfo_Value
+// Automation items (bibliothèque de formes)
+#define REAPERAPI_WANT_CountAutomationItems
+#define REAPERAPI_WANT_InsertAutomationItem
+#define REAPERAPI_WANT_GetSetAutomationItemInfo
+#define REAPERAPI_WANT_GetSetAutomationItemInfo_String
+#define REAPERAPI_WANT_CountEnvelopePointsEx
+#define REAPERAPI_WANT_GetEnvelopePointEx
+#define REAPERAPI_WANT_InsertEnvelopePointEx
+#define REAPERAPI_WANT_SetEnvelopePointEx
+#define REAPERAPI_WANT_DeleteEnvelopePointRangeEx
+#define REAPERAPI_WANT_Envelope_SortPointsEx
+#define REAPERAPI_WANT_GetSelectedEnvelope
+#define REAPERAPI_WANT_GetEnvelopeName
+#define REAPERAPI_WANT_GetSetEnvelopeInfo_String
+#define REAPERAPI_WANT_GetEnvelopeStateChunk
+#define REAPERAPI_WANT_SetEnvelopeStateChunk
+#define REAPERAPI_WANT_Envelope_Evaluate
+#define REAPERAPI_WANT_Envelope_FormatValue
+#define REAPERAPI_WANT_GetPlayState
+#define REAPERAPI_WANT_GetPlayPosition
+#define REAPERAPI_WANT_GetCursorPosition
+// Timeline
+#define REAPERAPI_WANT_GetSet_ArrangeView2
+#define REAPERAPI_WANT_TimeMap2_timeToBeats
+#define REAPERAPI_WANT_TimeMap_GetMeasureInfo
+#define REAPERAPI_WANT_TimeMap2_QNToTime
+#define REAPERAPI_WANT_EnumProjectMarkers3
+#define REAPERAPI_WANT_GetSet_LoopTimeRange2
+#define REAPERAPI_WANT_SetEditCurPos
+#define REAPERAPI_WANT_GetProjectStateChangeCount
+// Toolbar du haut : annuler / rétablir, grille, automation globale
+#define REAPERAPI_WANT_Undo_CanUndo2
+#define REAPERAPI_WANT_Undo_CanRedo2
+#define REAPERAPI_WANT_GetSetProjectGrid
+#define REAPERAPI_WANT_GetGlobalAutomationOverride
+#define REAPERAPI_WANT_SetGlobalAutomationOverride
+#define REAPERAPI_WANT_GetProjectLength
+#define REAPERAPI_WANT_GetUserFileNameForRead
+#define REAPERAPI_WANT_GetResourcePath
+#define REAPERAPI_WANT_GetCurrentProjectInLoadSave
+#define REAPERAPI_WANT_kbd_getTextFromCmd
+#define REAPERAPI_WANT_GetToggleCommandState
+#define REAPERAPI_WANT_GetSetRepeat
+#define REAPERAPI_WANT_format_timestr_pos
+#define REAPERAPI_WANT_parse_timestr_pos
+#define REAPERAPI_WANT_Master_GetPlayRate
+#define REAPERAPI_WANT_CSurf_OnPlayRateChange
+#define REAPERAPI_WANT_SetCurrentBPM
+#define REAPERAPI_WANT_FindTempoTimeSigMarker
+#define REAPERAPI_WANT_CountTempoTimeSigMarkers
+#define REAPERAPI_WANT_GetTempoTimeSigMarker
+#define REAPERAPI_WANT_SetTempoTimeSigMarker
+#define REAPERAPI_WANT_DeleteTempoTimeSigMarker
+#define REAPERAPI_WANT_TimeMap_GetTimeSigAtTime
+#define REAPERAPI_WANT_SetMasterTrackVisibility
+#define REAPERAPI_WANT_UpdateTimeline
+#define REAPERAPI_WANT_UpdateArrange
+#define REAPERAPI_WANT_GetHZoomLevel
+// Items / prises
+#define REAPERAPI_WANT_CountTrackMediaItems
+#define REAPERAPI_WANT_GetTrackMediaItem
+#define REAPERAPI_WANT_GetMediaItemInfo_Value
+#define REAPERAPI_WANT_SetMediaItemInfo_Value
+#define REAPERAPI_WANT_GetItemFromPoint
+// Zone basse (éditeur) : item édité
+#define REAPERAPI_WANT_CountSelectedMediaItems
+#define REAPERAPI_WANT_CountSelectedTracks
+#define REAPERAPI_WANT_GetSelectedMediaItem
+#define REAPERAPI_WANT_GetMediaItem_Track
+#define REAPERAPI_WANT_GetMediaSourceSampleRate
+#define REAPERAPI_WANT_MIDI_SetNote
+#define REAPERAPI_WANT_MIDI_GetHash
+#define REAPERAPI_WANT_MIDI_DeleteNote
+#define REAPERAPI_WANT_MIDI_GetCC
+#define REAPERAPI_WANT_MIDI_SetCC
+#define REAPERAPI_WANT_MIDI_InsertCC
+#define REAPERAPI_WANT_MIDI_DeleteCC
+// Écoute des notes (aperçu de piste)
+#define REAPERAPI_WANT_PCM_Source_CreateFromType
+#define REAPERAPI_WANT_PlayTrackPreview2Ex
+#define REAPERAPI_WANT_StopTrackPreview2
+// Conversion du playback, lecture (aperçu), capture dans le crochet audio
+#define REAPERAPI_WANT_PCM_Source_CreateFromFile
+// Insertion de prises
+#define REAPERAPI_WANT_AddMediaItemToTrack
+#define REAPERAPI_WANT_AddTakeToMediaItem
+#define REAPERAPI_WANT_SetMediaItemTake_Source
+#define REAPERAPI_WANT_Audio_RegHardwareHook
+#define REAPERAPI_WANT_GetUnderrunTime
+#define REAPERAPI_WANT_GetProjExtState
+#define REAPERAPI_WANT_CountSelectedTracks2
+#define REAPERAPI_WANT_GetSelectedTrack2
+#define REAPERAPI_WANT_GetTrackFromPoint
+#define REAPERAPI_WANT_IsMediaItemSelected
+#define REAPERAPI_WANT_GetSetProjectInfo
+#define REAPERAPI_WANT_GetSetProjectInfo_String
+#define REAPERAPI_WANT_GetProjectName
+#define REAPERAPI_WANT_CountProjectMarkers
+#define REAPERAPI_WANT_SetProjExtState
+// Inspector de l'événement (Definition, AudioWarp, Ranges, Process)
+#define REAPERAPI_WANT_SetMediaItemTakeInfo_Value
+#define REAPERAPI_WANT_EnumPitchShiftModes
+#define REAPERAPI_WANT_EnumPitchShiftSubModes
+#define REAPERAPI_WANT_DeleteTakeStretchMarkers
+#define REAPERAPI_WANT_GetTakeNumStretchMarkers
+#define REAPERAPI_WANT_MIDI_GetProjQNFromPPQPos
+// Hitpoints (analyse, marqueurs, Create)
+#define REAPERAPI_WANT_GetSetMediaItemTakeInfo_String
+#define REAPERAPI_WANT_GetSetMediaItemTakeInfo
+#define REAPERAPI_WANT_ColorToNative
+#define REAPERAPI_WANT_GetMediaItemTake_Item
+#define REAPERAPI_WANT_CreateTakeAudioAccessor
+#define REAPERAPI_WANT_DestroyAudioAccessor
+#define REAPERAPI_WANT_GetAudioAccessorStartTime
+#define REAPERAPI_WANT_GetAudioAccessorEndTime
+#define REAPERAPI_WANT_GetAudioAccessorSamples
+#define REAPERAPI_WANT_TimeMap2_timeToQN
+#define REAPERAPI_WANT_GetTakeMarker
+#define REAPERAPI_WANT_SetTakeMarker
+#define REAPERAPI_WANT_DeleteTakeMarker
+#define REAPERAPI_WANT_GetNumTakeMarkers
+#define REAPERAPI_WANT_PreventUIRefresh
+#define REAPERAPI_WANT_SplitMediaItem
+#define REAPERAPI_WANT_CreateNewMIDIItemInProj
+#define REAPERAPI_WANT_MIDI_GetPPQPosFromProjTime
+#define REAPERAPI_WANT_MIDI_GetPPQPosFromProjQN
+#define REAPERAPI_WANT_MIDI_InsertNote
+#define REAPERAPI_WANT_MIDI_Sort
+#define REAPERAPI_WANT_AddProjectMarker2
+#define REAPERAPI_WANT_SetTakeStretchMarker
+#define REAPERAPI_WANT_GetTrackEnvelopeByName
+#define REAPERAPI_WANT_SetMediaItemSelected
+#define REAPERAPI_WANT_SelectAllMediaItems
+#define REAPERAPI_WANT_GetActiveTake
+#define REAPERAPI_WANT_GetTakeName
+#define REAPERAPI_WANT_TakeIsMIDI
+#define REAPERAPI_WANT_GetMediaItemTakeInfo_Value
+#define REAPERAPI_WANT_GetMediaItemTake_Peaks
+#define REAPERAPI_WANT_GetMediaItemTake_Source
+#define REAPERAPI_WANT_GetMediaSourceNumChannels
+#define REAPERAPI_WANT_MIDI_CountEvts
+#define REAPERAPI_WANT_MIDI_GetNote
+#define REAPERAPI_WANT_MIDI_GetProjTimeFromPPQPos
+// Enveloppes (dessin)
+#define REAPERAPI_WANT_CountEnvelopePoints
+#define REAPERAPI_WANT_GetEnvelopePoint
+#define REAPERAPI_WANT_Envelope_GetParentTrack
+#define REAPERAPI_WANT_TrackFX_GetParam
+#define REAPERAPI_WANT_TrackFX_GetNumParams
+#define REAPERAPI_WANT_TrackFX_GetParamName
+#define REAPERAPI_WANT_GetFXEnvelope
+#define REAPERAPI_WANT_GetEnvelopeScalingMode
+#define REAPERAPI_WANT_ScaleFromEnvelopeMode
+// Entrées
+#define REAPERAPI_WANT_GetNumAudioInputs
+#define REAPERAPI_WANT_GetInputChannelName
+// Sorties et carte son (Audio Connections)
+#define REAPERAPI_WANT_GetNumAudioOutputs
+#define REAPERAPI_WANT_GetOutputChannelName
+#define REAPERAPI_WANT_GetAudioDeviceInfo
+// External Effects : réglage de ReaInsert (état interne du plugin, gains)
+#define REAPERAPI_WANT_TrackFX_GetNamedConfigParm
+#define REAPERAPI_WANT_GetTouchedOrFocusedFX
+#define REAPERAPI_WANT_GetTakeStretchMarker
+#define REAPERAPI_WANT_GetSetTrackGroupMembership
+#define REAPERAPI_WANT_TrackFX_SetNamedConfigParm
+#define REAPERAPI_WANT_TrackFX_SetParam
+#define REAPERAPI_WANT_TrackFX_GetParamNormalized
+#define REAPERAPI_WANT_TrackFX_SetParamNormalized
+#define REAPERAPI_WANT_TrackFX_FormatParamValueNormalized
+#define REAPERAPI_WANT_TrackFX_GetFormattedParamValue
+#define REAPERAPI_WANT_GetTrackStateChunk
+#define REAPERAPI_WANT_SetTrackStateChunk
+#define REAPERAPI_WANT_GetNumMIDIInputs
+#define REAPERAPI_WANT_GetMIDIInputName
+#define REAPERAPI_WANT_kbd_enumerateActions
+#define REAPERAPI_WANT_SectionFromUniqueID
+#define REAPERAPI_WANT_NamedCommandLookup
+#define REAPERAPI_WANT_CSurf_OnVolumeChangeEx
+#define REAPERAPI_WANT_CSurf_OnPanChangeEx     // fader / pan / largeur : automation Touch, Latch, Write
+#define REAPERAPI_WANT_CSurf_OnWidthChangeEx
+#define REAPERAPI_WANT_CSurf_SetSurfacePan
+#define REAPERAPI_WANT_CSurf_SetSurfaceVolume
+// Volume (courbe de fader REAPER)
+#define REAPERAPI_WANT_SLIDER2DB
+#define REAPERAPI_WANT_DB2SLIDER
+// Undo / actions
+#define REAPERAPI_WANT_Undo_BeginBlock2
+#define REAPERAPI_WANT_Undo_EndBlock2
+#define REAPERAPI_WANT_Main_OnCommand
+#define REAPERAPI_WANT_ShowConsoleMsg
+// Outils de la souris (mouse modifiers) et actions sous la souris
+#define REAPERAPI_WANT_GetMouseModifier
+#define REAPERAPI_WANT_SetMouseModifier
+#define REAPERAPI_WANT_HasExtState
+#define REAPERAPI_WANT_SnapToGrid
+#define REAPERAPI_WANT_adjustZoom
+#define REAPERAPI_WANT_DeleteTrackMediaItem
+// Dialogue Add Track, sorties des instruments
+#define REAPERAPI_WANT_GR_SelectColor
+#define REAPERAPI_WANT_TrackFX_GetIOSize
+#define REAPERAPI_WANT_TrackFX_SetPinMappings
+#define REAPERAPI_WANT_TrackFX_GetPinMappings
+// VariAudio
+#define REAPERAPI_WANT_GetMediaSourceFileName
+#define REAPERAPI_WANT_GetTakeEnvelopeByName
+#define REAPERAPI_WANT_InsertEnvelopePoint
+#define REAPERAPI_WANT_SetEnvelopePoint
+#define REAPERAPI_WANT_DeleteEnvelopePointRange
+#define REAPERAPI_WANT_Envelope_SortPoints
+#define REAPERAPI_WANT_get_config_var
+#define REAPERAPI_WANT_SetActiveTake
+#define REAPERAPI_WANT_DeleteTrack
+#define REAPERAPI_WANT_EnumProjects
+#define REAPERAPI_WANT_get_ini_file
+#define REAPERAPI_WANT_Main_openProject
+#define REAPERAPI_WANT_GetAppVersion
+// Import DAWproject
+#define REAPERAPI_WANT_ShowMessageBox
+#define REAPERAPI_WANT_RecursiveCreateDirectory
+#define REAPERAPI_WANT_TimeMap2_GetDividedBpmAtTime
+#define REAPERAPI_WANT_ScaleToEnvelopeMode
+#define REAPERAPI_WANT_TimeMap_QNToMeasures
+#define REAPERAPI_WANT_MIDI_SetAllEvts
+#define REAPERAPI_WANT_Main_SaveProjectEx
+#define REAPERAPI_WANT_Main_SaveProject
+#define REAPERAPI_WANT_IsProjectDirty
+#define REAPERAPI_WANT_ClearConsole
+#define REAPERAPI_WANT_CountMediaItems
+#define REAPERAPI_WANT_MarkProjectDirty
+
+#include "reaper_plugin.h"
+#include "reaper_plugin_functions.h"
+
+namespace rvf {
+// Charge l'API ; renvoie false si une fonction requise manque.
+bool LoadReaperApi(reaper_plugin_info_t* rec);
+
+// Barres de défilement de REAPER (CoolSB, dessinées par REAPER) : GetScrollInfo de Windows y renvoie
+// des valeurs sans rapport (0..100). Fonction non déclarée dans le SDK, récupérée par GetFunc.
+extern BOOL (*CoolSB_GetScrollInfoFn)(HWND, int, LPSCROLLINFO);
+extern int  (*CoolSB_SetScrollPosFn)(HWND, int, int, BOOL);
+
+// Message dans la console ReaScript (format printf).
+void Log(const char* fmt, ...);
+}

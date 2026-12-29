@@ -1,0 +1,320 @@
+{
+ "_comment": "Icône (fichier svg/<nom>.svg) -> codes dans la police. U+E0xx : codes de la police Cubase repris par theme::ExternalGlyph ; U+EF00 et plus : codes propres à rvf.",
+ "unitsPerGrid": 62,
+ "icons": {
+  "play": [
+   "U+E000"
+  ],
+  "stop": [
+   "U+E001"
+  ],
+  "record": [
+   "U+E002"
+  ],
+  "cycle": [
+   "U+E005"
+  ],
+  "M": [
+   "U+E006"
+  ],
+  "S": [
+   "U+E007"
+  ],
+  "R": [
+   "U+E021"
+  ],
+  "W": [
+   "U+E022"
+  ],
+  "arm": [
+   "U+E010"
+  ],
+  "e": [
+   "U+E009"
+  ],
+  "pan": [
+   "U+E019"
+  ],
+  "volume": [
+   "U+E337"
+  ],
+  "locatorL": [
+   "U+E091"
+  ],
+  "locatorR": [
+   "U+E092"
+  ],
+  "punchIn": [
+   "U+E117"
+  ],
+  "punchOut": [
+   "U+E118"
+  ],
+  "preroll": [
+   "U+E119"
+  ],
+  "metronome": [
+   "U+E098"
+  ],
+  "tempo": [
+   "U+E094"
+  ],
+  "signature": [
+   "U+E107"
+  ],
+  "automation": [
+   "U+E111"
+  ],
+  "aq": [
+   "U+E411"
+  ],
+  "time": [
+   "U+E058"
+  ],
+  "delay": [
+   "U+E116"
+  ],
+  "cdc": [
+   "U+E232"
+  ],
+  "palette": [
+   "U+E060"
+  ],
+  "expandAll": [
+   "U+E270"
+  ],
+  "export": [
+   "U+E156"
+  ],
+  "collapseAll": [
+   "U+E271"
+  ],
+  "insertsSec": [
+   "U+E064"
+  ],
+  "sendsSec": [
+   "U+E066"
+  ],
+  "preSec": [
+   "U+E248"
+  ],
+  "autoFollow": [
+   "U+E410"
+  ],
+  "hubDoc": [
+   "U+E079"
+  ],
+  "folderClosed": [
+   "U+E011",
+   "U+E521"
+  ],
+  "folderOpen": [
+   "U+E315",
+   "U+E522"
+  ],
+  "hubImport": [
+   "U+E145"
+  ],
+  "hubGuide": [
+   "U+E103"
+  ],
+  "hubPrefs": [
+   "U+E109"
+  ],
+  "settings": [
+   "U+E026"
+  ],
+  "plus": [
+   "U+E030"
+  ],
+  "fxChannel": [
+   "U+E071"
+  ],
+  "groupChannel": [
+   "U+E070"
+  ],
+  "power": [
+   "U+E135"
+  ],
+  "speaker": [
+   "U+E012"
+  ],
+  "lock": [
+   "U+E028"
+  ],
+  "unlock": [
+   "U+E029"
+  ],
+  "trash": [
+   "U+E031"
+  ],
+  "search": [
+   "U+E027"
+  ],
+  "audioConn": [
+   "U+E144"
+  ],
+  "audioTrack": [
+   "U+E067"
+  ],
+  "midiPort": [
+   "U+E068"
+  ],
+  "piano": [
+   "U+E069"
+  ],
+  "headphones": [
+   "U+E331"
+  ],
+  "link": [
+   "U+E035"
+  ],
+  "repeat": [
+   "U+E084"
+  ],
+  "layers": [
+   "U+E088"
+  ],
+  "close": [
+   "U+E142"
+  ],
+  "chevronDown": [
+   "U+E140"
+  ],
+  "eye": [
+   "U+E519"
+  ],
+  "eyeOff": [
+   "U+E520"
+  ],
+  "route": [
+   "U+E259"
+  ],
+  "hitpoint": [
+   "U+E173"
+  ],
+  "definition": [
+   "U+E265"
+  ],
+  "process": [
+   "U+E115"
+  ],
+  "range": [
+   "U+E049"
+  ],
+  "erase": [
+   "U+E040"
+  ],
+  "velocity": [
+   "U+E181"
+  ],
+  "select": [
+   "U+E046"
+  ],
+  "zoom": [
+   "U+E050"
+  ],
+  "draw": [
+   "U+E043"
+  ],
+  "mute": [
+   "U+E042"
+  ],
+  "trim": [
+   "U+E045"
+  ],
+  "split": [
+   "U+E039"
+  ],
+  "glue": [
+   "U+E041"
+  ],
+  "line": [
+   "U+E282"
+  ],
+  "drumstick": [
+   "U+E056"
+  ],
+  "noteLength": [
+   "U+E393"
+  ],
+  "noteLengthOn": [
+   "U+E295"
+  ],
+  "quantize": [
+   "U+E024"
+  ],
+  "moveUp": [
+   "U+E168"
+  ],
+  "moveDown": [
+   "U+E169"
+  ],
+  "moveUpMore": [
+   "U+E184"
+  ],
+  "moveDownMore": [
+   "U+E185"
+  ],
+  "snap": [
+   "U+E113"
+  ],
+  "home": [
+   "U+E032"
+  ],
+  "undo": [
+   "U+E037"
+  ],
+  "redo": [
+   "U+E038"
+  ],
+  "grid": [
+   "U+E190"
+  ],
+  "zoneLeft": [
+   "U+E080"
+  ],
+  "zoneBottom": [
+   "U+E083"
+  ],
+  "zoneTop": [
+   "U+E082"
+  ],
+  "editorWin": [
+   "U+E395"
+  ],
+  "mixer": [
+   "U+E100"
+  ],
+  "fit": [
+   "U+EF00"
+  ],
+  "hubTemplate": [
+   "U+EF01"
+  ],
+  "ellipsis": [
+   "U+EF02"
+  ],
+  "zoneLower": [
+   "U+EF03"
+  ],
+  "xfade": [
+   "U+EF04"
+  ],
+  "phase": [
+   "U+EF05"
+  ],
+  "playRate": [
+   "U+EF06"
+  ],
+  "modulators": [
+   "U+EF09"
+  ],
+  "bundle": [
+   "U+EF0D"
+  ],
+  "removeSilence": [
+   "U+EF0E"
+  ]
+ }
+}
